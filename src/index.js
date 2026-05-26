@@ -24,7 +24,32 @@ const Countries = [
     { code: 'TR', name: 'Turkey' },
     { code: 'IR', name: 'Iran' },
     { code: 'TH', name: 'Thailand' },
-    { code: 'ID', name: 'Indonesia' }
+    { code: 'ID', name: 'Indonesia' },
+    { code: 'PL', name: 'Poland' },
+    { code: 'NL', name: 'Netherlands' },
+    { code: 'BE', name: 'Belgium' },
+    { code: 'CH', name: 'Switzerland' },
+    { code: 'SE', name: 'Sweden' },
+    { code: 'NO', name: 'Norway' },
+    { code: 'FI', name: 'Finland' },
+    { code: 'DK', name: 'Denmark' },
+    { code: 'GR', name: 'Greece' },
+    { code: 'PT', name: 'Portugal' },
+    { code: 'IE', name: 'Ireland' },
+    { code: 'HU', name: 'Hungary' },
+    { code: 'CZ', name: 'Czech Republic' },
+    { code: 'RO', name: 'Romania' },
+    { code: 'SK', name: 'Slovakia' },
+    { code: 'BG', name: 'Bulgaria' },
+    { code: 'HR', name: 'Croatia' },
+    { code: 'SI', name: 'Slovenia' },
+    { code: 'LV', name: 'Latvia' },
+    { code: 'LT', name: 'Lithuania' },
+    { code: 'EE', name: 'Estonia' },
+    { code: 'CY', name: 'Cyprus' },
+    { code: 'LU', name: 'Luxembourg' },
+    { code: 'MT', name: 'Malta' },
+    { code: 'IS', name: 'Iceland' },
 ];
 
 function getFlag(countryCode) {
@@ -32,12 +57,12 @@ function getFlag(countryCode) {
 }
 
 function getCountries() {
+    const shuffled = [...Countries].sort(() => Math.random() - 0.5).slice(0, 12);
     document.getElementById('app').innerHTML = '';
-    for (const country of Countries) {
+    for (const country of shuffled) {
         const flag = getFlag(country.code);
         document.getElementById('app').innerHTML += `<p>${country.name}: <img src="${flag}" alt="${country.name} flag" /></p>`;
     }
 }
 
 document.getElementById('fetchButton').addEventListener('click', getCountries);
-getCountries();
